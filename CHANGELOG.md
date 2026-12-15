@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.0 · Unreleased
+## 0.2.1 — 2026-12-15
+
+Version browser assets together to prevent stale scripts after deployments.
+
+## 0.2.0 — 2026-12-15
 
 Add currency formatting, campaign presets, formula guidance, stricter event counts and regression tests. Clear outdated results when inputs change.
 
