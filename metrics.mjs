@@ -1,5 +1,6 @@
 export function calculate({spend,impressions,clicks,conversions,revenue,variableCost}) {
  const inputs=[spend,impressions,clicks,conversions,revenue,variableCost];
+ if (![impressions, clicks, conversions].every(Number.isSafeInteger)) throw new Error("Use whole numbers for impressions, clicks and conversions.");
  if(inputs.some(x=>!Number.isFinite(x)||x<0)) throw new Error('Enter non-negative, finite values.');
  const div=(a,b)=>b>0?a/b:null;
  const contribution=revenue-variableCost;
@@ -17,4 +18,12 @@ export function utm(base, fields) {
  if(!['http:','https:'].includes(url.protocol)) throw new Error('Use an HTTP or HTTPS URL.');
  for(const [key,value] of Object.entries(fields)) if(value.trim()) url.searchParams.set('utm_'+key,value.trim());
  return url.toString();
+}
+
+export function formatMetric(value, type = 'money', currency = 'USD') {
+  if (!Number.isFinite(value)) return '—';
+  const style = type === 'money' ? 'currency' : type === 'percent' ? 'percent' : 'decimal';
+  return new Intl.NumberFormat('en-US', {
+    style, currency, maximumFractionDigits: 2
+  }).format(value) + (type === 'multiple' ? '×' : '');
 }
