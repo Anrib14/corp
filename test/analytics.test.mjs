@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCSV,analyzeCSV,pacing} from '../analytics.mjs';
+const header='name,spend,impressions,clicks,conversions,revenue,variableCost\n';
+test('CSV quoted commas and escaped quotes',()=>assert.deepEqual(parseCSV('a,b\r\n"x,y","a""b"\r\n'),[['a','b'],['x,y','a"b']]));
+test('reject unclosed quotes',()=>assert.throws(()=>parseCSV('"bad')));
+test('aggregate metrics and rank rows',()=>{const r=analyzeCSV(header+'A,500,50000,1000,20,900,100\nB,500,40000,700,10,450,50');assert.equal(r.rows[0].name,'A');assert.equal(r.totals.profit,200);assert.equal(r.totals.roas,1.35);assert.equal(r.totals.cpa,1000/30);});
+test('reject missing numbers',()=>assert.throws(()=>analyzeCSV(header+'A,,1,1,1,1,1')));
+test('reject malformed header',()=>assert.throws(()=>analyzeCSV('name,spend\na,5')));
+test('linear pacing',()=>assert.deepEqual(pacing({budget:10000,spent:3000,days:30,elapsed:10}),{planned:10000/3,variance:3000-10000/3,remaining:7000,requiredDaily:350,projected:9000}));
+test('pacing boundaries',()=>{assert.equal(pacing({budget:10,spent:0,days:5,elapsed:0}).projected,null);assert.equal(pacing({budget:10,spent:12,days:5,elapsed:5}).requiredDaily,null);assert.throws(()=>pacing({budget:10,spent:0,days:5,elapsed:6}));});
