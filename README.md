@@ -2,6 +2,24 @@
 
 Free, local-first open-source decision tools for media buyers and performance marketers. No account, API keys, external dependencies or backend required.
 
+## Preview · Store launch
+
+Select **Performance → Store launch**. The sample uses $1,000 in spend, $1,800 in revenue, $200 in other variable costs, 100,000 impressions, 2,000 clicks and 40 conversions.
+
+| Metric | Calculation | Result |
+| --- | --- | ---: |
+| Campaign profit | Revenue − variable costs − spend | $600 |
+| ROAS | Revenue ÷ spend | 1.8× |
+| CPA | Spend ÷ conversions | $25 |
+| CPM | 1,000 × spend ÷ impressions | $10 |
+| CTR | Clicks ÷ impressions | 2% |
+| Conversion rate | Conversions ÷ clicks | 2% |
+| Break-even ROAS | Revenue ÷ (revenue − variable costs) | 1.13× |
+
+Switch to **Lead generation** or **Losing campaign** to replace the inputs. Edit values and press **Calculate**. The currency selector formats amounts in USD, EUR, GBP, GEL, AUD, CAD, ZAR, SEK or ILS without exchanging money.
+
+For a budget forecast, open **Budget pacing**. With $600 spent in 10 of 30 days, projected spend is $600 ÷ 10 × 30 = $1,800. A $1,000 cap leaves $400 for 20 days, or $20 per day.
+
 ## Features
 
 - Campaign performance: net profit, ROAS, ROI on ad spend, CPA, CPC, CPM, CTR, CVR and break-even metrics.
@@ -13,13 +31,13 @@ Free, local-first open-source decision tools for media buyers and performance ma
 
 ## Run locally
 
-Clone this repository, then run:
+Use Python 3 and a modern browser. For this review build, extract the ZIP and open a terminal inside the `corp` folder. For the published version, run `git clone https://github.com/Anrib14/corp.git` and `cd corp`. Start the local server from that folder.
 
 ```sh
-python -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://localhost:8000. The static app can also be hosted on GitHub Pages from the main branch root. No build step is needed.
+Open http://127.0.0.1:8000. The static app can also be hosted on GitHub Pages from the main branch root. No build step is needed.
 
 ## CSV input
 
