@@ -1,40 +1,50 @@
 # Corp — Media Buyer Toolkit
 
-A small, local-first, open-source toolkit for media buyers and performance marketers. No account, API keys, external dependencies or backend required.
+Free, local-first open-source decision tools for media buyers and performance marketers. No account, API keys, external dependencies or backend required.
 
 ## Features
 
-- Campaign calculator: net profit, ROAS, ROI on ad spend, CPA, CPC, CPM, CTR, conversion rate and break-even metrics.
-- Profit planner: estimate the conversions and advertising budget required for a profit target.
-- UTM builder: generate tracking links while preserving other URL parameters.
-- CSV export of displayed campaign metrics.
+- Campaign performance: net profit, ROAS, ROI on ad spend, CPA, CPC, CPM, CTR, CVR and break-even metrics.
+- Profit planner: model the conversions and ad budget needed for a profit target.
+- UTM builder: build tracking URLs while preserving existing unrelated query parameters.
+- Campaign/creative CSV comparison: rank rows by profit and calculate weighted aggregate metrics.
+- Budget pacing: planned spend, remaining budget, projected spend and required daily spend.
+- Export campaign metrics as CSV.
 
 ## Run locally
+
+Clone this repository, then run:
 
 ```sh
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. You can also deploy the repository root on GitHub Pages. No build step is needed.
+Open http://localhost:8000. The static app can also be hosted on GitHub Pages from the main branch root. No build step is needed.
+
+## CSV input
+
+Download [example.csv](example.csv). Required columns: name, spend, impressions, clicks, conversions, revenue, variableCost. Use one currency, comparable attribution windows and plain numeric values without currency symbols or thousands separators. Raw ad platform exports must be mapped to this format first. Maximum 2 MB and 10,000 data rows. Examples are fictional.
 
 ## Tests
 
-Requires Node.js 18 or newer. Run `node --test`.
+Node.js 18+: run `node --test`.
 
-## Calculation assumptions
+## Assumptions
 
-All amounts use the same currency and attribution/reporting window. Revenue and other variable costs are entered by the user; fixed overhead, taxes and refunds are not automatically calculated. Profit = revenue − variable costs − ad spend. ROI is profit divided by ad spend, not total invested capital. Break-even CPA = (revenue − variable costs) / conversions. Break-even ROAS = revenue / (revenue − variable costs), where contribution is positive. Undefined ratios display a dash. The planner assumes constant CPA and net payout per conversion; it is not a guarantee of future performance.
+Profit = revenue − variable costs − ad spend. ROI = profit / ad spend, not return on total invested capital. Break-even CPA = contribution / conversions; break-even ROAS = revenue / contribution when contribution is positive. Undefined ratios display a dash. Fixed overhead, taxes and refunds are not automatically calculated. The planner assumes constant net payout and CPA. Pacing assumes linear allocation and unchanged daily average. These tools do not predict future performance.
 
-The app processes entered values locally in the browser and has no analytics or external network requests. The UTM builder creates links but does not visit them.
+## Privacy
 
-## Contributing
+Campaign data is processed in the browser, not uploaded to a backend. No analytics or account connection is included. Hosting providers may collect normal access logs. UTM links are generated but not visited automatically.
 
-Issues and pull requests are welcome. Please include reproducible examples and tests for changes to calculations. Do not submit real customer or campaign data.
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please use fictional examples when reporting bugs.
 
 ## Roadmap
 
-Potential future work: multi-campaign import, creative reporting, currency-aware formatting and saved local scenarios.
+Native Meta/Google export mapping, saved local scenarios, additional conversion funnel metrics and accessible charts. These are planned, not implemented.
 
 ## License
 
-MIT. See LICENSE.
+MIT. See [LICENSE](LICENSE).
