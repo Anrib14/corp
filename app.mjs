@@ -1,5 +1,5 @@
-import {formatMetric,calculate,forecast,utm} from './metrics.mjs';
-import {analyzeCSV,pacing} from './analytics.mjs';
+import {formatMetric,calculate,forecast,utm} from './metrics.mjs?v=0.2.1';
+import {analyzeCSV,pacing} from './analytics.mjs?v=0.2.1';
 const $=id=>document.getElementById(id);
 const numbers=form=>Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v===''?NaN:Number(v)]));
 const fmt = (value, type) => formatMetric(value, type, $('currency').value);

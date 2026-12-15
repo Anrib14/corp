@@ -1,4 +1,4 @@
-import {calculate} from './metrics.mjs';
+import {calculate} from './metrics.mjs?v=0.2.1';
 export function parseCSV(text) {
  text=text.replace(/^\uFEFF/,''); const rows=[];let row=[],field='',quoted=false,closed=false;
  for(let i=0;i<text.length;i++){const c=text[i];
